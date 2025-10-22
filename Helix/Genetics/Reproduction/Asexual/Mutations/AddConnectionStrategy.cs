@@ -32,7 +32,7 @@ internal class AddConnectionStrategy : IMutationStrategy
 
         if (genome.InvalidInnovations())
         {
-
+            throw new InvalidOperationException("AddConnectionStrategy created genome with duplicate innovation IDs");
         }
 
         bool TryCreateConnection(out Connection? connection)

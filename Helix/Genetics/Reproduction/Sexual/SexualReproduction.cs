@@ -74,7 +74,7 @@
 
             if (child.InvalidInnovations())
             {
-
+                throw new InvalidOperationException("Sexual reproduction created child genome with duplicate innovation IDs");
             }
 
             return child;
@@ -181,12 +181,16 @@
             {
                 if (!hiddenNodesParent1.ContainsKey(gene2.Key))
                 {
-                    yield return new HiddenNeuronDescriptor()
+                    // Only include parent 2's unique genes if parent 2 is more fit OR if they have equal fitness
+                    if (moreFitParent == p2 || moreFitParent == null)
                     {
-                        Id = gene2.Value.Id,
-                        AggregationFunction = gene2.Value.AggregationFunction,
-                        ActivationFunction = gene2.Value.ActivationFunction,
-                    };
+                        yield return new HiddenNeuronDescriptor()
+                        {
+                            Id = gene2.Value.Id,
+                            AggregationFunction = gene2.Value.AggregationFunction,
+                            ActivationFunction = gene2.Value.ActivationFunction,
+                        };
+                    }
                 }
             }
         }

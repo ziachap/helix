@@ -13,7 +13,7 @@ namespace Helix.Speciation
         {
             // This does both excess and disjoint
             var g1ConnExcess = g1.Connections.Except(g2.Connections).ToList();
-            var g2ConnExcess = g1.Connections.Except(g1.Connections).ToList();
+            var g2ConnExcess = g2.Connections.Except(g1.Connections).ToList();
             var excess = g1ConnExcess.Count + g2ConnExcess.Count;
 
             var matchingConnIds = g1.Connections.Intersect(g2.Connections);

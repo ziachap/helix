@@ -66,7 +66,7 @@ namespace Helix.Genetics
 
             if (genome.InvalidInnovations())
             {
-
+                throw new InvalidOperationException("Created genome has duplicate innovation IDs in hidden neurons or connections");
             }
 
             return genome;

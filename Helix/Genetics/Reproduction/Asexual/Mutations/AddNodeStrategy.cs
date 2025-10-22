@@ -68,7 +68,7 @@ internal class AddNodeStrategy : IMutationStrategy
 
         if (genome.InvalidInnovations())
         {
-
+            throw new InvalidOperationException("AddNodeStrategy created genome with duplicate innovation IDs");
         }
     }
 }
